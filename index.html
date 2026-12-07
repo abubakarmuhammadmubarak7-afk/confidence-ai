@@ -3,119 +3,121 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>C.A.R.V.I.S</title>
+<title>C.A.R.V.I.S | MUBZEEY</title>
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    background: radial-gradient(circle, #10243b, #020811 75%);
-    color: #e8f7ff;
+    margin: 0;
+    background: #050b14;
+    color: #eafaff;
     font-family: Arial, sans-serif;
     min-height: 100vh;
     display: flex;
     justify-content: center;
-    align-items: center;
-    text-align: center;
-    overflow: hidden;
 }
 
 .container {
-    width: 90%;
-    max-width: 420px;
+    width: 100%;
+    max-width: 650px;
+    padding: 25px 18px;
+    text-align: center;
 }
 
 h1 {
-    font-size: 34px;
-    letter-spacing: 7px;
-    color: #58caff;
-    text-shadow: 0 0 15px #168cff;
-    margin-bottom: 8px;
+    color: #00d9ff;
+    letter-spacing: 5px;
+    font-size: 30px;
+    margin-bottom: 5px;
 }
 
-.subtitle {
-    font-size: 11px;
+.creator {
+    color: #7895a5;
+    font-size: 12px;
     letter-spacing: 3px;
-    color: #8baec8;
 }
 
-.orb {
-    width: 180px;
-    height: 180px;
-    margin: 45px auto 30px;
+#orb {
+    width: 145px;
+    height: 145px;
     border-radius: 50%;
-    border: 3px solid #38baff;
-    box-shadow: 0 0 25px #168cff,
-                inset 0 0 25px #168cff;
-    background: radial-gradient(circle, #174b70, #020811);
-    animation: pulse 3s infinite;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    margin: 35px auto 20px;
+    background: radial-gradient(circle, #00d9ff, #064c79, #06101c);
+    box-shadow: 0 0 35px #00bfff;
+    transition: 0.3s;
 }
 
-.orb span {
-    font-size: 45px;
-    color: #8ce5ff;
-    text-shadow: 0 0 20px #00aaff;
-}
-
-@keyframes pulse {
-    0%, 100% {
-        transform: scale(1);
-        box-shadow: 0 0 25px #168cff;
-    }
-    50% {
-        transform: scale(1.07);
-        box-shadow: 0 0 50px #168cff;
-    }
-}
-
-.listening {
-    animation: pulse 0.7s infinite;
-    border-color: #00ffbb;
+#orb.listening {
+    box-shadow: 0 0 65px #00ffff;
+    transform: scale(1.08);
 }
 
 .status {
-    color: #00e5a0;
+    color: #00d9ff;
     letter-spacing: 3px;
     font-size: 12px;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
-.message {
-    min-height: 65px;
-    line-height: 1.6;
-    color: #b9d9ed;
-    margin: 20px 0;
+.chat {
+    background: #0b1725;
+    border: 1px solid #15384c;
+    border-radius: 15px;
+    padding: 15px;
+    min-height: 180px;
+    max-height: 350px;
+    overflow-y: auto;
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.chat p {
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.user {
+    color: #8bdfff;
+}
+
+.assistant {
+    color: #ffffff;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #087b9e;
+    background: #0b1725;
+    color: white;
+    outline: none;
     font-size: 15px;
 }
 
 button {
-    background: transparent;
-    border: 1px solid #39baff;
-    color: #69d5ff;
-    padding: 15px 28px;
-    border-radius: 30px;
-    font-size: 13px;
-    letter-spacing: 2px;
-    box-shadow: 0 0 15px #168cff;
+    padding: 13px 20px;
+    margin: 8px 4px;
+    border: none;
+    border-radius: 8px;
+    background: #00bce8;
+    color: #00121b;
+    font-weight: bold;
     cursor: pointer;
 }
 
-button:active {
-    background: #16466b;
+button:disabled {
+    opacity: 0.5;
 }
 
 .footer {
-    margin-top: 45px;
-    font-size: 10px;
-    letter-spacing: 3px;
-    color: #58758b;
+    margin-top: 35px;
+    color: #526b7b;
+    font-size: 11px;
+    letter-spacing: 2px;
 }
 </style>
 </head>
@@ -124,194 +126,80 @@ button:active {
 
 <div class="container">
 
-    <h1>C.A.R.V.I.S</h1>
-    <p class="subtitle">CONFIDENCE ARTIFICIAL INTELLIGENCE</p>
+<h1>C.A.R.V.I.S.</h1>
+<div class="creator">CREATED BY MUBZEEY</div>
 
-    <div class="orb" id="orb">
-        <span>◉</span>
-    </div>
+<div id="orb"></div>
 
-    <p class="status" id="status">SYSTEM ONLINE</p>
+<div class="status" id="status">
+SYSTEM ONLINE
+</div>
 
-    <div class="message" id="message">
-        Good day, sir. C.A.R.V.I.S is ready.
-        How may I assist you?
-    </div>
+<div class="chat" id="chat">
+<p class="assistant">
+C.A.R.V.I.S: Good day, sir. All systems are online. How may I assist you?
+</p>
+</div>
 
-    <button onclick="startListening()" id="talkButton">
-        🎤 TAP TO SPEAK
-    </button>
+<form id="chatForm">
+<input
+    id="message"
+    type="text"
+    placeholder="Talk to C.A.R.V.I.S..."
+    autocomplete="off"
+>
+<button id="sendButton" type="submit">SEND</button>
+</form>
 
-    <div class="footer">
-        CREATED BY MUBZEEY
-    </div>
+<button id="talkButton" type="button">
+🎤 TAP TO SPEAK
+</button>
+
+<button type="button" onclick="stopSpeaking()">
+STOP VOICE
+</button>
+
+<div class="footer">
+CONFIDENCE ARTIFICIAL INTELLIGENCE
+</div>
 
 </div>
 
 <script>
 
-const message = document.getElementById("message");
+const chat = document.getElementById("chat");
+const input = document.getElementById("message");
 const statusText = document.getElementById("status");
 const orb = document.getElementById("orb");
 const talkButton = document.getElementById("talkButton");
+const sendButton = document.getElementById("sendButton");
 
-// Speech recognition support
-const SpeechRecognition =
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
-
-let recognition;
-
-if (SpeechRecognition) {
-    recognition = new SpeechRecognition();
-    recognition.lang = "en-US";
-    recognition.continuous = false;
-    recognition.interimResults = false;
-
-    recognition.onstart = function() {
-        statusText.innerText = "LISTENING...";
-        orb.classList.add("listening");
-        talkButton.innerText = "LISTENING...";
-    };
-
-    recognition.onresult = function(event) {
-        const command = event.results[0][0].transcript;
-
-        message.innerText = "You: " + command;
-
-        respond(command.toLowerCase());
-    };
-
-    recognition.onerror = function(event) {
-        statusText.innerText = "SYSTEM ONLINE";
-        orb.classList.remove("listening");
-        talkButton.innerText = "🎤 TAP TO SPEAK";
-
-        if (event.error === "not-allowed") {
-            message.innerText =
-                "Microphone permission denied. Please allow microphone access in Chrome.";
-        } else {
-            message.innerText =
-                "I couldn't hear you clearly. Please try again.";
-        }
-    };
-
-    recognition.onend = function() {
-        statusText.innerText = "SYSTEM ONLINE";
-        orb.classList.remove("listening");
-        talkButton.innerText = "🎤 TAP TO SPEAK";
-    };
-
+function addMessage(sender, text, className) {
+    const p = document.createElement("p");
+    p.className = className;
+    p.textContent = sender + ": " + text;
+    chat.appendChild(p);
+    chat.scrollTop = chat.scrollHeight;
 }
 
-// Start microphone
-function startListening() {
+async function sendMessage(text) {
 
-    if (!recognition) {
-        message.innerText =
-            "Speech recognition is not supported by this browser.";
-        return;
-    }
+    text = text.trim();
 
-    window.speechSynthesis.cancel();
+    if (!text) return;
+
+    addMessage("You", text, "user");
+
+    input.value = "";
+    sendButton.disabled = true;
+    statusText.innerText = "THINKING...";
 
     try {
-        recognition.start();
-    } catch(error) {
-        message.innerText = "Please wait a moment and try again.";
-    }
-}
 
-// Speak response
-function speak(text) {
-
-    window.speechSynthesis.cancel();
-
-    const speech = new SpeechSynthesisUtterance(text);
-
-    speech.lang = "en-US";
-    speech.rate = 1;
-    speech.pitch = 1;
-
-    window.speechSynthesis.speak(speech);
-}
-
-// Assistant responses
-function respond(command) {
-
-    let reply = "";
-
-    if (command.includes("hello") ||
-        command.includes("hi carvis") ||
-        command.includes("hey")) {
-
-        reply = "Hello, sir. It is good to hear from you.";
-
-    }
-
-    else if (command.includes("your name") ||
-             command.includes("who are you")) {
-
-        reply = "I am C.A.R.V.I.S. Confidence Artificial Intelligence.";
-
-    }
-
-    else if (command.includes("who created you") ||
-             command.includes("who is your creator")) {
-
-        reply = "I was created by Mubzeey.";
-
-    }
-
-    else if (command.includes("time")) {
-
-        reply = "The current time is " +
-        new Date().toLocaleTimeString();
-
-    }
-
-    else if (command.includes("date") ||
-             command.includes("today")) {
-
-        reply = "Today is " +
-        new Date().toDateString();
-
-    }
-
-    else if (command.includes("how are you")) {
-
-        reply = "All systems are functioning normally, sir.";
-
-    }
-
-    else if (command.includes("stop talking") ||
-             command.includes("be quiet")) {
-
-        window.speechSynthesis.cancel();
-        message.innerText = "Voice output stopped.";
-        return;
-
-    }
-
-    else if (command.includes("help")) {
-
-        reply = "You can ask me my name, who created me, the time, or today's date.";
-
-    }
-
-    else {
-
-        reply = "I heard you say " + command +
-        ". I am still learning how to respond to that.";
-
-    }
-
-    message.innerText = "C.A.R.V.I.S: " + reply;
-
-    speak(reply);
-}
-
-</script>
-
-</body>
-</html>
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: text
